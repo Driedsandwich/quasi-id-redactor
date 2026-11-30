@@ -1,0 +1,3324 @@
+{
+  "environment": {
+    "chromium": "156.0.8078.4",
+    "node": "v26.13.0"
+  },
+  "data": {
+    "pii": {
+      "source": "ai4privacy/pii-masking-200k at 7c22e6816b8fc24b7781e9f4e22016c698842dd0",
+      "source_sha256": "1a7aac12051b87390a18fe8ece2010cfa8c1631e0b69c46e6ed5a995b374a7f8",
+      "source_rows": 43501,
+      "sample_rows": 809,
+      "uniform_rows": 600,
+      "strata_documents": {
+        "COMPANYNAME": 120,
+        "CITY": 120,
+        "JOBTITLE": 120
+      },
+      "sample_id_sha256": "71260395d707ad9a37f2bfc2f851218b85cc4f0720665f4b0fd68668e7568656"
+    },
+    "adult": {
+      "population_rows": 46033,
+      "source_sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb"
+    },
+    "teacher_roster": {
+      "population_rows": 251,
+      "distinct_profiles": 216
+    }
+  },
+  "model": {
+    "bytes": 108952255,
+    "threads": 1,
+    "backend": "wasm"
+  },
+  "kill_test": {
+    "passed": true,
+    "metric": "Macro full-span recall over person names, company names, and cities",
+    "with_ai": 0.4668954145728643,
+    "without_ai": 0.32708239112227805,
+    "detail": {
+      "min_recall_gain": 0.1,
+      "observed_recall_gain": 0.13981302345058627,
+      "max_false_positive_rate_increase": 0.02,
+      "observed_false_positive_rate_increase": 0.0035465249511670797
+    }
+  },
+  "pii": {
+    "ai": {
+      "stratified": {
+        "documents": 809,
+        "overall": {
+          "gold": 2733,
+          "full": 941,
+          "typed_full": 839,
+          "partial": 128,
+          "masked_chars": 15369,
+          "wrongly_masked_chars": 437,
+          "unannotated_chars": 91639,
+          "recall": 0.3443102817416758,
+          "miss_rate": 0.6556897182583242,
+          "typed_recall": 0.30698865715331136,
+          "false_discovery_rate": 0.0284338603682738,
+          "false_positive_rate": 0.004768712011261581
+        },
+        "by_kind": {
+          "person": {
+            "gold": 398,
+            "full": 378,
+            "typed_full": 373,
+            "partial": 4,
+            "masked_chars": 3652,
+            "wrongly_masked_chars": 1313,
+            "unannotated_chars": 126298,
+            "recall": 0.949748743718593,
+            "miss_rate": 0.05025125628140704,
+            "typed_recall": 0.9371859296482412,
+            "false_discovery_rate": 0.3595290251916758,
+            "false_positive_rate": 0.010396047443348272,
+            "labels": [
+              "FIRSTNAME",
+              "MIDDLENAME",
+              "LASTNAME"
+            ]
+          },
+          "organization": {
+            "gold": 128,
+            "full": 27,
+            "typed_full": 26,
+            "partial": 48,
+            "masked_chars": 1187,
+            "wrongly_masked_chars": 672,
+            "unannotated_chars": 126654,
+            "recall": 0.2109375,
+            "miss_rate": 0.7890625,
+            "typed_recall": 0.203125,
+            "false_discovery_rate": 0.5661331086773378,
+            "false_positive_rate": 0.005305793737268464,
+            "labels": [
+              "COMPANYNAME"
+            ]
+          },
+          "location": {
+            "gold": 260,
+            "full": 64,
+            "typed_full": 57,
+            "partial": 4,
+            "masked_chars": 979,
+            "wrongly_masked_chars": 309,
+            "unannotated_chars": 126055,
+            "recall": 0.24615384615384617,
+            "miss_rate": 0.7538461538461538,
+            "typed_recall": 0.21923076923076923,
+            "false_discovery_rate": 0.31562819203268644,
+            "false_positive_rate": 0.0024513109357026694,
+            "labels": [
+              "CITY",
+              "STATE",
+              "COUNTY",
+              "COUNTRY"
+            ]
+          },
+          "role": {
+            "gold": 123,
+            "full": 34,
+            "typed_full": 34,
+            "partial": 0,
+            "masked_chars": 1158,
+            "wrongly_masked_chars": 277,
+            "unannotated_chars": 125672,
+            "recall": 0.2764227642276423,
+            "miss_rate": 0.7235772357723578,
+            "typed_recall": 0.2764227642276423,
+            "false_discovery_rate": 0.2392055267702936,
+            "false_positive_rate": 0.002204150486981985,
+            "labels": [
+              "JOBTITLE"
+            ]
+          },
+          "email": {
+            "gold": 98,
+            "full": 98,
+            "typed_full": 98,
+            "partial": 0,
+            "masked_chars": 2319,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 126448,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "EMAIL"
+            ]
+          },
+          "phone": {
+            "gold": 52,
+            "full": 29,
+            "typed_full": 29,
+            "partial": 0,
+            "masked_chars": 397,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128085,
+            "recall": 0.5576923076923077,
+            "miss_rate": 0.4423076923076923,
+            "typed_recall": 0.5576923076923077,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "PHONENUMBER"
+            ]
+          },
+          "url": {
+            "gold": 73,
+            "full": 72,
+            "typed_full": 72,
+            "partial": 0,
+            "masked_chars": 1981,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 126755,
+            "recall": 0.9863013698630136,
+            "miss_rate": 0.0136986301369863,
+            "typed_recall": 0.9863013698630136,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "URL"
+            ]
+          },
+          "ip": {
+            "gold": 135,
+            "full": 135,
+            "typed_full": 135,
+            "partial": 0,
+            "masked_chars": 3340,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 125427,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "IP",
+              "IPV4",
+              "IPV6"
+            ]
+          },
+          "identifier": {
+            "gold": 65,
+            "full": 10,
+            "typed_full": 10,
+            "partial": 0,
+            "masked_chars": 549,
+            "wrongly_masked_chars": 424,
+            "unannotated_chars": 127887,
+            "recall": 0.15384615384615385,
+            "miss_rate": 0.8461538461538461,
+            "typed_recall": 0.15384615384615385,
+            "false_discovery_rate": 0.7723132969034608,
+            "false_positive_rate": 0.00331542690031043,
+            "labels": [
+              "SSN",
+              "CREDITCARDNUMBER"
+            ]
+          },
+          "age": {
+            "gold": 40,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 9,
+            "masked_chars": 20,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128531,
+            "recall": 0.05,
+            "miss_rate": 0.95,
+            "typed_recall": 0.05,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "AGE"
+            ]
+          },
+          "room": {
+            "gold": 30,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 2,
+            "masked_chars": 31,
+            "wrongly_masked_chars": 7,
+            "unannotated_chars": 128545,
+            "recall": 0.1,
+            "miss_rate": 0.9,
+            "typed_recall": 0.1,
+            "false_discovery_rate": 0.22580645161290322,
+            "false_positive_rate": 0.00005445563810338792,
+            "labels": [
+              "SECONDARYADDRESS"
+            ]
+          },
+          "tenure": {
+            "gold": 0,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "masked_chars": 0,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128767,
+            "recall": null,
+            "miss_rate": null,
+            "typed_recall": null,
+            "false_discovery_rate": null,
+            "false_positive_rate": 0,
+            "labels": []
+          }
+        },
+        "by_label": {
+          "ACCOUNTNAME": {
+            "gold": 55,
+            "full": 3,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.05454545454545454,
+            "miss_rate": 0.9454545454545454,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ACCOUNTNUMBER": {
+            "gold": 55,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "AGE": {
+            "gold": 40,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 9,
+            "recall": 0.05,
+            "miss_rate": 0.95,
+            "typed_recall": 0.05,
+            "detector_kind": "age"
+          },
+          "AMOUNT": {
+            "gold": 59,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BIC": {
+            "gold": 7,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BITCOINADDRESS": {
+            "gold": 38,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BUILDINGNUMBER": {
+            "gold": 61,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.01639344262295082,
+            "miss_rate": 0.9836065573770492,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CITY": {
+            "gold": 125,
+            "full": 30,
+            "typed_full": 26,
+            "partial": 2,
+            "recall": 0.24,
+            "miss_rate": 0.76,
+            "typed_recall": 0.208,
+            "detector_kind": "location"
+          },
+          "COMPANYNAME": {
+            "gold": 128,
+            "full": 27,
+            "typed_full": 26,
+            "partial": 48,
+            "recall": 0.2109375,
+            "miss_rate": 0.7890625,
+            "typed_recall": 0.203125,
+            "detector_kind": "organization"
+          },
+          "COUNTY": {
+            "gold": 58,
+            "full": 17,
+            "typed_full": 16,
+            "partial": 0,
+            "recall": 0.29310344827586204,
+            "miss_rate": 0.7068965517241379,
+            "typed_recall": 0.27586206896551724,
+            "detector_kind": "location"
+          },
+          "CREDITCARDCVV": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDISSUER": {
+            "gold": 23,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDNUMBER": {
+            "gold": 35,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 0,
+            "recall": 0.08571428571428572,
+            "miss_rate": 0.9142857142857143,
+            "typed_recall": 0.08571428571428572,
+            "detector_kind": "identifier"
+          },
+          "CURRENCY": {
+            "gold": 32,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 2,
+            "recall": 0.0625,
+            "miss_rate": 0.9375,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYCODE": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYNAME": {
+            "gold": 13,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.15384615384615385,
+            "miss_rate": 0.8461538461538461,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYSYMBOL": {
+            "gold": 41,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DATE": {
+            "gold": 96,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DOB": {
+            "gold": 26,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EMAIL": {
+            "gold": 98,
+            "full": 98,
+            "typed_full": 98,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "email"
+          },
+          "ETHEREUMADDRESS": {
+            "gold": 29,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EYECOLOR": {
+            "gold": 12,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0.16666666666666666,
+            "miss_rate": 0.8333333333333334,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "FIRSTNAME": {
+            "gold": 254,
+            "full": 241,
+            "typed_full": 236,
+            "partial": 0,
+            "recall": 0.9488188976377953,
+            "miss_rate": 0.051181102362204724,
+            "typed_recall": 0.9291338582677166,
+            "detector_kind": "person"
+          },
+          "GENDER": {
+            "gold": 40,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.05,
+            "miss_rate": 0.95,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "HEIGHT": {
+            "gold": 14,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IBAN": {
+            "gold": 33,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IP": {
+            "gold": 37,
+            "full": 37,
+            "typed_full": 37,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV4": {
+            "gold": 59,
+            "full": 59,
+            "typed_full": 59,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV6": {
+            "gold": 39,
+            "full": 39,
+            "typed_full": 39,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "JOBAREA": {
+            "gold": 57,
+            "full": 6,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.10526315789473684,
+            "miss_rate": 0.8947368421052632,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "JOBTITLE": {
+            "gold": 123,
+            "full": 34,
+            "typed_full": 34,
+            "partial": 0,
+            "recall": 0.2764227642276423,
+            "miss_rate": 0.7235772357723578,
+            "typed_recall": 0.2764227642276423,
+            "detector_kind": "role"
+          },
+          "JOBTYPE": {
+            "gold": 48,
+            "full": 23,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.4791666666666667,
+            "miss_rate": 0.5208333333333334,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "LASTNAME": {
+            "gold": 98,
+            "full": 93,
+            "typed_full": 93,
+            "partial": 4,
+            "recall": 0.9489795918367347,
+            "miss_rate": 0.05102040816326531,
+            "typed_recall": 0.9489795918367347,
+            "detector_kind": "person"
+          },
+          "LITECOINADDRESS": {
+            "gold": 16,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MAC": {
+            "gold": 22,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MASKEDNUMBER": {
+            "gold": 28,
+            "full": 4,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.14285714285714285,
+            "miss_rate": 0.8571428571428571,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MIDDLENAME": {
+            "gold": 46,
+            "full": 44,
+            "typed_full": 44,
+            "partial": 0,
+            "recall": 0.9565217391304348,
+            "miss_rate": 0.043478260869565216,
+            "typed_recall": 0.9565217391304348,
+            "detector_kind": "person"
+          },
+          "NEARBYGPSCOORDINATE": {
+            "gold": 25,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ORDINALDIRECTION": {
+            "gold": 22,
+            "full": 3,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.13636363636363635,
+            "miss_rate": 0.8636363636363636,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PASSWORD": {
+            "gold": 34,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONEIMEI": {
+            "gold": 20,
+            "full": 19,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.95,
+            "miss_rate": 0.05,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONENUMBER": {
+            "gold": 52,
+            "full": 29,
+            "typed_full": 29,
+            "partial": 0,
+            "recall": 0.5576923076923077,
+            "miss_rate": 0.4423076923076923,
+            "typed_recall": 0.5576923076923077,
+            "detector_kind": "phone"
+          },
+          "PIN": {
+            "gold": 14,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PREFIX": {
+            "gold": 76,
+            "full": 3,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.039473684210526314,
+            "miss_rate": 0.9605263157894737,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SECONDARYADDRESS": {
+            "gold": 30,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 2,
+            "recall": 0.1,
+            "miss_rate": 0.9,
+            "typed_recall": 0.1,
+            "detector_kind": "room"
+          },
+          "SEX": {
+            "gold": 41,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.024390243902439025,
+            "miss_rate": 0.975609756097561,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SSN": {
+            "gold": 30,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 0,
+            "recall": 0.23333333333333334,
+            "miss_rate": 0.7666666666666667,
+            "typed_recall": 0.23333333333333334,
+            "detector_kind": "identifier"
+          },
+          "STATE": {
+            "gold": 77,
+            "full": 17,
+            "typed_full": 15,
+            "partial": 2,
+            "recall": 0.22077922077922077,
+            "miss_rate": 0.7792207792207793,
+            "typed_recall": 0.19480519480519481,
+            "detector_kind": "location"
+          },
+          "STREET": {
+            "gold": 53,
+            "full": 11,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.20754716981132076,
+            "miss_rate": 0.7924528301886793,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "TIME": {
+            "gold": 62,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "URL": {
+            "gold": 73,
+            "full": 72,
+            "typed_full": 72,
+            "partial": 0,
+            "recall": 0.9863013698630136,
+            "miss_rate": 0.0136986301369863,
+            "typed_recall": 0.9863013698630136,
+            "detector_kind": "url"
+          },
+          "USERAGENT": {
+            "gold": 33,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 13,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "USERNAME": {
+            "gold": 55,
+            "full": 6,
+            "typed_full": 0,
+            "partial": 44,
+            "recall": 0.10909090909090909,
+            "miss_rate": 0.8909090909090909,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVIN": {
+            "gold": 12,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVRM": {
+            "gold": 14,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.07142857142857142,
+            "miss_rate": 0.9285714285714286,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ZIPCODE": {
+            "gold": 49,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          }
+        },
+        "risk_groups": 115,
+        "ai_proposals": 1268
+      },
+      "uniform": {
+        "documents": 600,
+        "overall": {
+          "gold": 1935,
+          "full": 654,
+          "typed_full": 590,
+          "partial": 78,
+          "masked_chars": 10458,
+          "wrongly_masked_chars": 255,
+          "unannotated_chars": 67549,
+          "recall": 0.33798449612403103,
+          "miss_rate": 0.662015503875969,
+          "typed_recall": 0.3049095607235142,
+          "false_discovery_rate": 0.02438324727481354,
+          "false_positive_rate": 0.0037750373802720987
+        },
+        "by_kind": {
+          "person": {
+            "gold": 288,
+            "full": 272,
+            "typed_full": 268,
+            "partial": 3,
+            "masked_chars": 2410,
+            "wrongly_masked_chars": 710,
+            "unannotated_chars": 92414,
+            "recall": 0.9444444444444444,
+            "miss_rate": 0.05555555555555555,
+            "typed_recall": 0.9305555555555556,
+            "false_discovery_rate": 0.2946058091286307,
+            "false_positive_rate": 0.007682818620555327,
+            "labels": [
+              "FIRSTNAME",
+              "MIDDLENAME",
+              "LASTNAME"
+            ]
+          },
+          "organization": {
+            "gold": 38,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 13,
+            "masked_chars": 474,
+            "wrongly_masked_chars": 335,
+            "unannotated_chars": 93583,
+            "recall": 0.18421052631578946,
+            "miss_rate": 0.8157894736842105,
+            "typed_recall": 0.18421052631578946,
+            "false_discovery_rate": 0.7067510548523207,
+            "false_positive_rate": 0.0035797099900622977,
+            "labels": [
+              "COMPANYNAME"
+            ]
+          },
+          "location": {
+            "gold": 138,
+            "full": 30,
+            "typed_full": 28,
+            "partial": 2,
+            "masked_chars": 453,
+            "wrongly_masked_chars": 135,
+            "unannotated_chars": 92810,
+            "recall": 0.21739130434782608,
+            "miss_rate": 0.782608695652174,
+            "typed_recall": 0.2028985507246377,
+            "false_discovery_rate": 0.2980132450331126,
+            "false_positive_rate": 0.001454584635276371,
+            "labels": [
+              "CITY",
+              "STATE",
+              "COUNTY",
+              "COUNTRY"
+            ]
+          },
+          "role": {
+            "gold": 55,
+            "full": 13,
+            "typed_full": 13,
+            "partial": 0,
+            "masked_chars": 467,
+            "wrongly_masked_chars": 133,
+            "unannotated_chars": 92802,
+            "recall": 0.23636363636363636,
+            "miss_rate": 0.7636363636363637,
+            "typed_recall": 0.23636363636363636,
+            "false_discovery_rate": 0.284796573875803,
+            "false_positive_rate": 0.0014331587681299972,
+            "labels": [
+              "JOBTITLE"
+            ]
+          },
+          "email": {
+            "gold": 71,
+            "full": 71,
+            "typed_full": 71,
+            "partial": 0,
+            "masked_chars": 1699,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 92520,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "EMAIL"
+            ]
+          },
+          "phone": {
+            "gold": 41,
+            "full": 24,
+            "typed_full": 24,
+            "partial": 0,
+            "masked_chars": 329,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 93676,
+            "recall": 0.5853658536585366,
+            "miss_rate": 0.4146341463414634,
+            "typed_recall": 0.5853658536585366,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "PHONENUMBER"
+            ]
+          },
+          "url": {
+            "gold": 49,
+            "full": 49,
+            "typed_full": 49,
+            "partial": 0,
+            "masked_chars": 1365,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 92854,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "URL"
+            ]
+          },
+          "ip": {
+            "gold": 119,
+            "full": 119,
+            "typed_full": 119,
+            "partial": 0,
+            "masked_chars": 2819,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 91400,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "IP",
+              "IPV4",
+              "IPV6"
+            ]
+          },
+          "identifier": {
+            "gold": 57,
+            "full": 8,
+            "typed_full": 8,
+            "partial": 0,
+            "masked_chars": 463,
+            "wrongly_masked_chars": 370,
+            "unannotated_chars": 93450,
+            "recall": 0.14035087719298245,
+            "miss_rate": 0.8596491228070176,
+            "typed_recall": 0.14035087719298245,
+            "false_discovery_rate": 0.7991360691144709,
+            "false_positive_rate": 0.003959336543606207,
+            "labels": [
+              "SSN",
+              "CREDITCARDNUMBER"
+            ]
+          },
+          "age": {
+            "gold": 28,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 7,
+            "masked_chars": 14,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 94041,
+            "recall": 0.03571428571428571,
+            "miss_rate": 0.9642857142857143,
+            "typed_recall": 0.03571428571428571,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "AGE"
+            ]
+          },
+          "room": {
+            "gold": 22,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 1,
+            "masked_chars": 23,
+            "wrongly_masked_chars": 7,
+            "unannotated_chars": 94054,
+            "recall": 0.09090909090909091,
+            "miss_rate": 0.9090909090909091,
+            "typed_recall": 0.09090909090909091,
+            "false_discovery_rate": 0.30434782608695654,
+            "false_positive_rate": 0.00007442533012950008,
+            "labels": [
+              "SECONDARYADDRESS"
+            ]
+          },
+          "tenure": {
+            "gold": 0,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "masked_chars": 0,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 94219,
+            "recall": null,
+            "miss_rate": null,
+            "typed_recall": null,
+            "false_discovery_rate": null,
+            "false_positive_rate": 0,
+            "labels": []
+          }
+        },
+        "by_label": {
+          "ACCOUNTNAME": {
+            "gold": 44,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.022727272727272728,
+            "miss_rate": 0.9772727272727273,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ACCOUNTNUMBER": {
+            "gold": 43,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "AGE": {
+            "gold": 28,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 7,
+            "recall": 0.03571428571428571,
+            "miss_rate": 0.9642857142857143,
+            "typed_recall": 0.03571428571428571,
+            "detector_kind": "age"
+          },
+          "AMOUNT": {
+            "gold": 41,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BIC": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BITCOINADDRESS": {
+            "gold": 36,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BUILDINGNUMBER": {
+            "gold": 48,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.020833333333333332,
+            "miss_rate": 0.9791666666666666,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CITY": {
+            "gold": 47,
+            "full": 6,
+            "typed_full": 6,
+            "partial": 1,
+            "recall": 0.1276595744680851,
+            "miss_rate": 0.8723404255319149,
+            "typed_recall": 0.1276595744680851,
+            "detector_kind": "location"
+          },
+          "COMPANYNAME": {
+            "gold": 38,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 13,
+            "recall": 0.18421052631578946,
+            "miss_rate": 0.8157894736842105,
+            "typed_recall": 0.18421052631578946,
+            "detector_kind": "organization"
+          },
+          "COUNTY": {
+            "gold": 41,
+            "full": 12,
+            "typed_full": 12,
+            "partial": 0,
+            "recall": 0.2926829268292683,
+            "miss_rate": 0.7073170731707317,
+            "typed_recall": 0.2926829268292683,
+            "detector_kind": "location"
+          },
+          "CREDITCARDCVV": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDISSUER": {
+            "gold": 20,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDNUMBER": {
+            "gold": 30,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 0,
+            "recall": 0.03333333333333333,
+            "miss_rate": 0.9666666666666667,
+            "typed_recall": 0.03333333333333333,
+            "detector_kind": "identifier"
+          },
+          "CURRENCY": {
+            "gold": 28,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0.07142857142857142,
+            "miss_rate": 0.9285714285714286,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYCODE": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYNAME": {
+            "gold": 11,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.18181818181818182,
+            "miss_rate": 0.8181818181818182,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYSYMBOL": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DATE": {
+            "gold": 63,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DOB": {
+            "gold": 21,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EMAIL": {
+            "gold": 71,
+            "full": 71,
+            "typed_full": 71,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "email"
+          },
+          "ETHEREUMADDRESS": {
+            "gold": 24,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EYECOLOR": {
+            "gold": 10,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0.2,
+            "miss_rate": 0.8,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "FIRSTNAME": {
+            "gold": 187,
+            "full": 176,
+            "typed_full": 172,
+            "partial": 0,
+            "recall": 0.9411764705882353,
+            "miss_rate": 0.058823529411764705,
+            "typed_recall": 0.9197860962566845,
+            "detector_kind": "person"
+          },
+          "GENDER": {
+            "gold": 28,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.07142857142857142,
+            "miss_rate": 0.9285714285714286,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "HEIGHT": {
+            "gold": 13,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IBAN": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IP": {
+            "gold": 32,
+            "full": 32,
+            "typed_full": 32,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV4": {
+            "gold": 56,
+            "full": 56,
+            "typed_full": 56,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV6": {
+            "gold": 31,
+            "full": 31,
+            "typed_full": 31,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "JOBAREA": {
+            "gold": 39,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.05128205128205128,
+            "miss_rate": 0.9487179487179487,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "JOBTITLE": {
+            "gold": 55,
+            "full": 13,
+            "typed_full": 13,
+            "partial": 0,
+            "recall": 0.23636363636363636,
+            "miss_rate": 0.7636363636363637,
+            "typed_recall": 0.23636363636363636,
+            "detector_kind": "role"
+          },
+          "JOBTYPE": {
+            "gold": 29,
+            "full": 10,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.3448275862068966,
+            "miss_rate": 0.6551724137931034,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "LASTNAME": {
+            "gold": 71,
+            "full": 67,
+            "typed_full": 67,
+            "partial": 3,
+            "recall": 0.9436619718309859,
+            "miss_rate": 0.056338028169014086,
+            "typed_recall": 0.9436619718309859,
+            "detector_kind": "person"
+          },
+          "LITECOINADDRESS": {
+            "gold": 12,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MAC": {
+            "gold": 19,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MASKEDNUMBER": {
+            "gold": 21,
+            "full": 4,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.19047619047619047,
+            "miss_rate": 0.8095238095238095,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MIDDLENAME": {
+            "gold": 30,
+            "full": 29,
+            "typed_full": 29,
+            "partial": 0,
+            "recall": 0.9666666666666667,
+            "miss_rate": 0.03333333333333333,
+            "typed_recall": 0.9666666666666667,
+            "detector_kind": "person"
+          },
+          "NEARBYGPSCOORDINATE": {
+            "gold": 23,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ORDINALDIRECTION": {
+            "gold": 16,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.0625,
+            "miss_rate": 0.9375,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PASSWORD": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONEIMEI": {
+            "gold": 17,
+            "full": 16,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.9411764705882353,
+            "miss_rate": 0.058823529411764705,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONENUMBER": {
+            "gold": 41,
+            "full": 24,
+            "typed_full": 24,
+            "partial": 0,
+            "recall": 0.5853658536585366,
+            "miss_rate": 0.4146341463414634,
+            "typed_recall": 0.5853658536585366,
+            "detector_kind": "phone"
+          },
+          "PIN": {
+            "gold": 13,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PREFIX": {
+            "gold": 53,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SECONDARYADDRESS": {
+            "gold": 22,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 1,
+            "recall": 0.09090909090909091,
+            "miss_rate": 0.9090909090909091,
+            "typed_recall": 0.09090909090909091,
+            "detector_kind": "room"
+          },
+          "SEX": {
+            "gold": 32,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.03125,
+            "miss_rate": 0.96875,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SSN": {
+            "gold": 27,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 0,
+            "recall": 0.25925925925925924,
+            "miss_rate": 0.7407407407407407,
+            "typed_recall": 0.25925925925925924,
+            "detector_kind": "identifier"
+          },
+          "STATE": {
+            "gold": 50,
+            "full": 12,
+            "typed_full": 10,
+            "partial": 1,
+            "recall": 0.24,
+            "miss_rate": 0.76,
+            "typed_recall": 0.2,
+            "detector_kind": "location"
+          },
+          "STREET": {
+            "gold": 41,
+            "full": 7,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.17073170731707318,
+            "miss_rate": 0.8292682926829268,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "TIME": {
+            "gold": 47,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "URL": {
+            "gold": 49,
+            "full": 49,
+            "typed_full": 49,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "url"
+          },
+          "USERAGENT": {
+            "gold": 31,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 12,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "USERNAME": {
+            "gold": 46,
+            "full": 6,
+            "typed_full": 0,
+            "partial": 37,
+            "recall": 0.13043478260869565,
+            "miss_rate": 0.8695652173913043,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVIN": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVRM": {
+            "gold": 10,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.1,
+            "miss_rate": 0.9,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ZIPCODE": {
+            "gold": 34,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          }
+        },
+        "risk_groups": 56,
+        "ai_proposals": 750
+      }
+    },
+    "rules": {
+      "stratified": {
+        "documents": 809,
+        "overall": {
+          "gold": 2733,
+          "full": 779,
+          "typed_full": 731,
+          "partial": 169,
+          "masked_chars": 12609,
+          "wrongly_masked_chars": 112,
+          "unannotated_chars": 91639,
+          "recall": 0.2850347603366264,
+          "miss_rate": 0.7149652396633736,
+          "typed_recall": 0.26747164288327846,
+          "false_discovery_rate": 0.008882544214449997,
+          "false_positive_rate": 0.0012221870600945012
+        },
+        "by_kind": {
+          "person": {
+            "gold": 398,
+            "full": 353,
+            "typed_full": 351,
+            "partial": 0,
+            "masked_chars": 3221,
+            "wrongly_masked_chars": 1063,
+            "unannotated_chars": 126298,
+            "recall": 0.8869346733668342,
+            "miss_rate": 0.11306532663316583,
+            "typed_recall": 0.8819095477386935,
+            "false_discovery_rate": 0.33002173238124805,
+            "false_positive_rate": 0.00841660200478234,
+            "labels": [
+              "FIRSTNAME",
+              "MIDDLENAME",
+              "LASTNAME"
+            ]
+          },
+          "organization": {
+            "gold": 128,
+            "full": 9,
+            "typed_full": 9,
+            "partial": 20,
+            "masked_chars": 109,
+            "wrongly_masked_chars": 23,
+            "unannotated_chars": 126654,
+            "recall": 0.0703125,
+            "miss_rate": 0.9296875,
+            "typed_recall": 0.0703125,
+            "false_discovery_rate": 0.21100917431192662,
+            "false_positive_rate": 0.00018159710707912896,
+            "labels": [
+              "COMPANYNAME"
+            ]
+          },
+          "location": {
+            "gold": 260,
+            "full": 18,
+            "typed_full": 8,
+            "partial": 50,
+            "masked_chars": 180,
+            "wrongly_masked_chars": 88,
+            "unannotated_chars": 126055,
+            "recall": 0.06923076923076923,
+            "miss_rate": 0.9307692307692308,
+            "typed_recall": 0.03076923076923077,
+            "false_discovery_rate": 0.4888888888888889,
+            "false_positive_rate": 0.0006981079687438023,
+            "labels": [
+              "CITY",
+              "STATE",
+              "COUNTY",
+              "COUNTRY"
+            ]
+          },
+          "role": {
+            "gold": 123,
+            "full": 15,
+            "typed_full": 15,
+            "partial": 0,
+            "masked_chars": 512,
+            "wrongly_masked_chars": 124,
+            "unannotated_chars": 125672,
+            "recall": 0.12195121951219512,
+            "miss_rate": 0.8780487804878049,
+            "typed_recall": 0.12195121951219512,
+            "false_discovery_rate": 0.2421875,
+            "false_positive_rate": 0.0009866955248583615,
+            "labels": [
+              "JOBTITLE"
+            ]
+          },
+          "email": {
+            "gold": 98,
+            "full": 98,
+            "typed_full": 98,
+            "partial": 0,
+            "masked_chars": 2319,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 126448,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "EMAIL"
+            ]
+          },
+          "phone": {
+            "gold": 52,
+            "full": 29,
+            "typed_full": 29,
+            "partial": 0,
+            "masked_chars": 397,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128085,
+            "recall": 0.5576923076923077,
+            "miss_rate": 0.4423076923076923,
+            "typed_recall": 0.5576923076923077,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "PHONENUMBER"
+            ]
+          },
+          "url": {
+            "gold": 73,
+            "full": 72,
+            "typed_full": 72,
+            "partial": 0,
+            "masked_chars": 1981,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 126755,
+            "recall": 0.9863013698630136,
+            "miss_rate": 0.0136986301369863,
+            "typed_recall": 0.9863013698630136,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "URL"
+            ]
+          },
+          "ip": {
+            "gold": 135,
+            "full": 135,
+            "typed_full": 135,
+            "partial": 0,
+            "masked_chars": 3340,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 125427,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "IP",
+              "IPV4",
+              "IPV6"
+            ]
+          },
+          "identifier": {
+            "gold": 65,
+            "full": 10,
+            "typed_full": 10,
+            "partial": 0,
+            "masked_chars": 549,
+            "wrongly_masked_chars": 424,
+            "unannotated_chars": 127887,
+            "recall": 0.15384615384615385,
+            "miss_rate": 0.8461538461538461,
+            "typed_recall": 0.15384615384615385,
+            "false_discovery_rate": 0.7723132969034608,
+            "false_positive_rate": 0.00331542690031043,
+            "labels": [
+              "SSN",
+              "CREDITCARDNUMBER"
+            ]
+          },
+          "age": {
+            "gold": 40,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 4,
+            "masked_chars": 10,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128531,
+            "recall": 0.025,
+            "miss_rate": 0.975,
+            "typed_recall": 0.025,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "AGE"
+            ]
+          },
+          "room": {
+            "gold": 30,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 0,
+            "masked_chars": 24,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128545,
+            "recall": 0.1,
+            "miss_rate": 0.9,
+            "typed_recall": 0.1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "SECONDARYADDRESS"
+            ]
+          },
+          "tenure": {
+            "gold": 0,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "masked_chars": 0,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 128767,
+            "recall": null,
+            "miss_rate": null,
+            "typed_recall": null,
+            "false_discovery_rate": null,
+            "false_positive_rate": 0,
+            "labels": []
+          }
+        },
+        "by_label": {
+          "ACCOUNTNAME": {
+            "gold": 55,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ACCOUNTNUMBER": {
+            "gold": 55,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "AGE": {
+            "gold": 40,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 4,
+            "recall": 0.025,
+            "miss_rate": 0.975,
+            "typed_recall": 0.025,
+            "detector_kind": "age"
+          },
+          "AMOUNT": {
+            "gold": 59,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BIC": {
+            "gold": 7,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BITCOINADDRESS": {
+            "gold": 38,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BUILDINGNUMBER": {
+            "gold": 61,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CITY": {
+            "gold": 125,
+            "full": 3,
+            "typed_full": 2,
+            "partial": 36,
+            "recall": 0.024,
+            "miss_rate": 0.976,
+            "typed_recall": 0.016,
+            "detector_kind": "location"
+          },
+          "COMPANYNAME": {
+            "gold": 128,
+            "full": 9,
+            "typed_full": 9,
+            "partial": 20,
+            "recall": 0.0703125,
+            "miss_rate": 0.9296875,
+            "typed_recall": 0.0703125,
+            "detector_kind": "organization"
+          },
+          "COUNTY": {
+            "gold": 58,
+            "full": 7,
+            "typed_full": 3,
+            "partial": 10,
+            "recall": 0.1206896551724138,
+            "miss_rate": 0.8793103448275862,
+            "typed_recall": 0.05172413793103448,
+            "detector_kind": "location"
+          },
+          "CREDITCARDCVV": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDISSUER": {
+            "gold": 23,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDNUMBER": {
+            "gold": 35,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 0,
+            "recall": 0.08571428571428572,
+            "miss_rate": 0.9142857142857143,
+            "typed_recall": 0.08571428571428572,
+            "detector_kind": "identifier"
+          },
+          "CURRENCY": {
+            "gold": 32,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 2,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYCODE": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYNAME": {
+            "gold": 13,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYSYMBOL": {
+            "gold": 41,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DATE": {
+            "gold": 96,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DOB": {
+            "gold": 26,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EMAIL": {
+            "gold": 98,
+            "full": 98,
+            "typed_full": 98,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "email"
+          },
+          "ETHEREUMADDRESS": {
+            "gold": 29,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EYECOLOR": {
+            "gold": 12,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0.16666666666666666,
+            "miss_rate": 0.8333333333333334,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "FIRSTNAME": {
+            "gold": 254,
+            "full": 242,
+            "typed_full": 242,
+            "partial": 0,
+            "recall": 0.952755905511811,
+            "miss_rate": 0.047244094488188976,
+            "typed_recall": 0.952755905511811,
+            "detector_kind": "person"
+          },
+          "GENDER": {
+            "gold": 40,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "HEIGHT": {
+            "gold": 14,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IBAN": {
+            "gold": 33,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IP": {
+            "gold": 37,
+            "full": 37,
+            "typed_full": 37,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV4": {
+            "gold": 59,
+            "full": 59,
+            "typed_full": 59,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV6": {
+            "gold": 39,
+            "full": 39,
+            "typed_full": 39,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "JOBAREA": {
+            "gold": 57,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "JOBTITLE": {
+            "gold": 123,
+            "full": 15,
+            "typed_full": 15,
+            "partial": 0,
+            "recall": 0.12195121951219512,
+            "miss_rate": 0.8780487804878049,
+            "typed_recall": 0.12195121951219512,
+            "detector_kind": "role"
+          },
+          "JOBTYPE": {
+            "gold": 48,
+            "full": 10,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.20833333333333334,
+            "miss_rate": 0.7916666666666666,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "LASTNAME": {
+            "gold": 98,
+            "full": 72,
+            "typed_full": 72,
+            "partial": 0,
+            "recall": 0.7346938775510204,
+            "miss_rate": 0.2653061224489796,
+            "typed_recall": 0.7346938775510204,
+            "detector_kind": "person"
+          },
+          "LITECOINADDRESS": {
+            "gold": 16,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MAC": {
+            "gold": 22,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MASKEDNUMBER": {
+            "gold": 28,
+            "full": 4,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.14285714285714285,
+            "miss_rate": 0.8571428571428571,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MIDDLENAME": {
+            "gold": 46,
+            "full": 39,
+            "typed_full": 37,
+            "partial": 0,
+            "recall": 0.8478260869565217,
+            "miss_rate": 0.15217391304347827,
+            "typed_recall": 0.8043478260869565,
+            "detector_kind": "person"
+          },
+          "NEARBYGPSCOORDINATE": {
+            "gold": 25,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ORDINALDIRECTION": {
+            "gold": 22,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PASSWORD": {
+            "gold": 34,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONEIMEI": {
+            "gold": 20,
+            "full": 19,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.95,
+            "miss_rate": 0.05,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONENUMBER": {
+            "gold": 52,
+            "full": 29,
+            "typed_full": 29,
+            "partial": 0,
+            "recall": 0.5576923076923077,
+            "miss_rate": 0.4423076923076923,
+            "typed_recall": 0.5576923076923077,
+            "detector_kind": "phone"
+          },
+          "PIN": {
+            "gold": 14,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PREFIX": {
+            "gold": 76,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SECONDARYADDRESS": {
+            "gold": 30,
+            "full": 3,
+            "typed_full": 3,
+            "partial": 0,
+            "recall": 0.1,
+            "miss_rate": 0.9,
+            "typed_recall": 0.1,
+            "detector_kind": "room"
+          },
+          "SEX": {
+            "gold": 41,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SSN": {
+            "gold": 30,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 0,
+            "recall": 0.23333333333333334,
+            "miss_rate": 0.7666666666666667,
+            "typed_recall": 0.23333333333333334,
+            "detector_kind": "identifier"
+          },
+          "STATE": {
+            "gold": 77,
+            "full": 8,
+            "typed_full": 3,
+            "partial": 4,
+            "recall": 0.1038961038961039,
+            "miss_rate": 0.8961038961038961,
+            "typed_recall": 0.03896103896103896,
+            "detector_kind": "location"
+          },
+          "STREET": {
+            "gold": 53,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 23,
+            "recall": 0.018867924528301886,
+            "miss_rate": 0.9811320754716981,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "TIME": {
+            "gold": 62,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "URL": {
+            "gold": 73,
+            "full": 72,
+            "typed_full": 72,
+            "partial": 0,
+            "recall": 0.9863013698630136,
+            "miss_rate": 0.0136986301369863,
+            "typed_recall": 0.9863013698630136,
+            "detector_kind": "url"
+          },
+          "USERAGENT": {
+            "gold": 33,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 13,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "USERNAME": {
+            "gold": 55,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 55,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVIN": {
+            "gold": 12,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVRM": {
+            "gold": 14,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ZIPCODE": {
+            "gold": 49,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          }
+        },
+        "risk_groups": 39,
+        "ai_proposals": 0
+      },
+      "uniform": {
+        "documents": 600,
+        "overall": {
+          "gold": 1935,
+          "full": 583,
+          "typed_full": 545,
+          "partial": 111,
+          "masked_chars": 9412,
+          "wrongly_masked_chars": 92,
+          "unannotated_chars": 67549,
+          "recall": 0.30129198966408266,
+          "miss_rate": 0.6987080103359173,
+          "typed_recall": 0.28165374677002586,
+          "false_discovery_rate": 0.009774755631109222,
+          "false_positive_rate": 0.0013619742705295414
+        },
+        "by_kind": {
+          "person": {
+            "gold": 288,
+            "full": 256,
+            "typed_full": 255,
+            "partial": 0,
+            "masked_chars": 2243,
+            "wrongly_masked_chars": 667,
+            "unannotated_chars": 92414,
+            "recall": 0.8888888888888888,
+            "miss_rate": 0.1111111111111111,
+            "typed_recall": 0.8854166666666666,
+            "false_discovery_rate": 0.29736959429335713,
+            "false_positive_rate": 0.007217521154803385,
+            "labels": [
+              "FIRSTNAME",
+              "MIDDLENAME",
+              "LASTNAME"
+            ]
+          },
+          "organization": {
+            "gold": 38,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 5,
+            "masked_chars": 40,
+            "wrongly_masked_chars": 21,
+            "unannotated_chars": 93583,
+            "recall": 0.05263157894736842,
+            "miss_rate": 0.9473684210526315,
+            "typed_recall": 0.05263157894736842,
+            "false_discovery_rate": 0.525,
+            "false_positive_rate": 0.00022439973072032313,
+            "labels": [
+              "COMPANYNAME"
+            ]
+          },
+          "location": {
+            "gold": 138,
+            "full": 12,
+            "typed_full": 5,
+            "partial": 26,
+            "masked_chars": 106,
+            "wrongly_masked_chars": 48,
+            "unannotated_chars": 92810,
+            "recall": 0.08695652173913043,
+            "miss_rate": 0.9130434782608695,
+            "typed_recall": 0.036231884057971016,
+            "false_discovery_rate": 0.4528301886792453,
+            "false_positive_rate": 0.0005171856480982652,
+            "labels": [
+              "CITY",
+              "STATE",
+              "COUNTY",
+              "COUNTRY"
+            ]
+          },
+          "role": {
+            "gold": 55,
+            "full": 9,
+            "typed_full": 9,
+            "partial": 0,
+            "masked_chars": 324,
+            "wrongly_masked_chars": 98,
+            "unannotated_chars": 92802,
+            "recall": 0.16363636363636364,
+            "miss_rate": 0.8363636363636363,
+            "typed_recall": 0.16363636363636364,
+            "false_discovery_rate": 0.30246913580246915,
+            "false_positive_rate": 0.0010560117238852611,
+            "labels": [
+              "JOBTITLE"
+            ]
+          },
+          "email": {
+            "gold": 71,
+            "full": 71,
+            "typed_full": 71,
+            "partial": 0,
+            "masked_chars": 1699,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 92520,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "EMAIL"
+            ]
+          },
+          "phone": {
+            "gold": 41,
+            "full": 24,
+            "typed_full": 24,
+            "partial": 0,
+            "masked_chars": 329,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 93676,
+            "recall": 0.5853658536585366,
+            "miss_rate": 0.4146341463414634,
+            "typed_recall": 0.5853658536585366,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "PHONENUMBER"
+            ]
+          },
+          "url": {
+            "gold": 49,
+            "full": 49,
+            "typed_full": 49,
+            "partial": 0,
+            "masked_chars": 1365,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 92854,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "URL"
+            ]
+          },
+          "ip": {
+            "gold": 119,
+            "full": 119,
+            "typed_full": 119,
+            "partial": 0,
+            "masked_chars": 2819,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 91400,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "IP",
+              "IPV4",
+              "IPV6"
+            ]
+          },
+          "identifier": {
+            "gold": 57,
+            "full": 8,
+            "typed_full": 8,
+            "partial": 0,
+            "masked_chars": 463,
+            "wrongly_masked_chars": 370,
+            "unannotated_chars": 93450,
+            "recall": 0.14035087719298245,
+            "miss_rate": 0.8596491228070176,
+            "typed_recall": 0.14035087719298245,
+            "false_discovery_rate": 0.7991360691144709,
+            "false_positive_rate": 0.003959336543606207,
+            "labels": [
+              "SSN",
+              "CREDITCARDNUMBER"
+            ]
+          },
+          "age": {
+            "gold": 28,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 3,
+            "masked_chars": 8,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 94041,
+            "recall": 0.03571428571428571,
+            "miss_rate": 0.9642857142857143,
+            "typed_recall": 0.03571428571428571,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "AGE"
+            ]
+          },
+          "room": {
+            "gold": 22,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 0,
+            "masked_chars": 16,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 94054,
+            "recall": 0.09090909090909091,
+            "miss_rate": 0.9090909090909091,
+            "typed_recall": 0.09090909090909091,
+            "false_discovery_rate": 0,
+            "false_positive_rate": 0,
+            "labels": [
+              "SECONDARYADDRESS"
+            ]
+          },
+          "tenure": {
+            "gold": 0,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "masked_chars": 0,
+            "wrongly_masked_chars": 0,
+            "unannotated_chars": 94219,
+            "recall": null,
+            "miss_rate": null,
+            "typed_recall": null,
+            "false_discovery_rate": null,
+            "false_positive_rate": 0,
+            "labels": []
+          }
+        },
+        "by_label": {
+          "ACCOUNTNAME": {
+            "gold": 44,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ACCOUNTNUMBER": {
+            "gold": 43,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "AGE": {
+            "gold": 28,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 3,
+            "recall": 0.03571428571428571,
+            "miss_rate": 0.9642857142857143,
+            "typed_recall": 0.03571428571428571,
+            "detector_kind": "age"
+          },
+          "AMOUNT": {
+            "gold": 41,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BIC": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BITCOINADDRESS": {
+            "gold": 36,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "BUILDINGNUMBER": {
+            "gold": 48,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CITY": {
+            "gold": 47,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 18,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": "location"
+          },
+          "COMPANYNAME": {
+            "gold": 38,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 5,
+            "recall": 0.05263157894736842,
+            "miss_rate": 0.9473684210526315,
+            "typed_recall": 0.05263157894736842,
+            "detector_kind": "organization"
+          },
+          "COUNTY": {
+            "gold": 41,
+            "full": 5,
+            "typed_full": 2,
+            "partial": 7,
+            "recall": 0.12195121951219512,
+            "miss_rate": 0.8780487804878049,
+            "typed_recall": 0.04878048780487805,
+            "detector_kind": "location"
+          },
+          "CREDITCARDCVV": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDISSUER": {
+            "gold": 20,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CREDITCARDNUMBER": {
+            "gold": 30,
+            "full": 1,
+            "typed_full": 1,
+            "partial": 0,
+            "recall": 0.03333333333333333,
+            "miss_rate": 0.9666666666666667,
+            "typed_recall": 0.03333333333333333,
+            "detector_kind": "identifier"
+          },
+          "CURRENCY": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYCODE": {
+            "gold": 5,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYNAME": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "CURRENCYSYMBOL": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DATE": {
+            "gold": 63,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "DOB": {
+            "gold": 21,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EMAIL": {
+            "gold": 71,
+            "full": 71,
+            "typed_full": 71,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "email"
+          },
+          "ETHEREUMADDRESS": {
+            "gold": 24,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "EYECOLOR": {
+            "gold": 10,
+            "full": 2,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0.2,
+            "miss_rate": 0.8,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "FIRSTNAME": {
+            "gold": 187,
+            "full": 179,
+            "typed_full": 179,
+            "partial": 0,
+            "recall": 0.9572192513368984,
+            "miss_rate": 0.0427807486631016,
+            "typed_recall": 0.9572192513368984,
+            "detector_kind": "person"
+          },
+          "GENDER": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "HEIGHT": {
+            "gold": 13,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IBAN": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 1,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "IP": {
+            "gold": 32,
+            "full": 32,
+            "typed_full": 32,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV4": {
+            "gold": 56,
+            "full": 56,
+            "typed_full": 56,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "IPV6": {
+            "gold": 31,
+            "full": 31,
+            "typed_full": 31,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "ip"
+          },
+          "JOBAREA": {
+            "gold": 39,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "JOBTITLE": {
+            "gold": 55,
+            "full": 9,
+            "typed_full": 9,
+            "partial": 0,
+            "recall": 0.16363636363636364,
+            "miss_rate": 0.8363636363636363,
+            "typed_recall": 0.16363636363636364,
+            "detector_kind": "role"
+          },
+          "JOBTYPE": {
+            "gold": 29,
+            "full": 7,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.2413793103448276,
+            "miss_rate": 0.7586206896551724,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "LASTNAME": {
+            "gold": 71,
+            "full": 52,
+            "typed_full": 52,
+            "partial": 0,
+            "recall": 0.7323943661971831,
+            "miss_rate": 0.2676056338028169,
+            "typed_recall": 0.7323943661971831,
+            "detector_kind": "person"
+          },
+          "LITECOINADDRESS": {
+            "gold": 12,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MAC": {
+            "gold": 19,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MASKEDNUMBER": {
+            "gold": 21,
+            "full": 4,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.19047619047619047,
+            "miss_rate": 0.8095238095238095,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "MIDDLENAME": {
+            "gold": 30,
+            "full": 25,
+            "typed_full": 24,
+            "partial": 0,
+            "recall": 0.8333333333333334,
+            "miss_rate": 0.16666666666666666,
+            "typed_recall": 0.8,
+            "detector_kind": "person"
+          },
+          "NEARBYGPSCOORDINATE": {
+            "gold": 23,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ORDINALDIRECTION": {
+            "gold": 16,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PASSWORD": {
+            "gold": 28,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONEIMEI": {
+            "gold": 17,
+            "full": 16,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0.9411764705882353,
+            "miss_rate": 0.058823529411764705,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PHONENUMBER": {
+            "gold": 41,
+            "full": 24,
+            "typed_full": 24,
+            "partial": 0,
+            "recall": 0.5853658536585366,
+            "miss_rate": 0.4146341463414634,
+            "typed_recall": 0.5853658536585366,
+            "detector_kind": "phone"
+          },
+          "PIN": {
+            "gold": 13,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "PREFIX": {
+            "gold": 53,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SECONDARYADDRESS": {
+            "gold": 22,
+            "full": 2,
+            "typed_full": 2,
+            "partial": 0,
+            "recall": 0.09090909090909091,
+            "miss_rate": 0.9090909090909091,
+            "typed_recall": 0.09090909090909091,
+            "detector_kind": "room"
+          },
+          "SEX": {
+            "gold": 32,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "SSN": {
+            "gold": 27,
+            "full": 7,
+            "typed_full": 7,
+            "partial": 0,
+            "recall": 0.25925925925925924,
+            "miss_rate": 0.7407407407407407,
+            "typed_recall": 0.25925925925925924,
+            "detector_kind": "identifier"
+          },
+          "STATE": {
+            "gold": 50,
+            "full": 7,
+            "typed_full": 3,
+            "partial": 1,
+            "recall": 0.14,
+            "miss_rate": 0.86,
+            "typed_recall": 0.06,
+            "detector_kind": "location"
+          },
+          "STREET": {
+            "gold": 41,
+            "full": 1,
+            "typed_full": 0,
+            "partial": 16,
+            "recall": 0.024390243902439025,
+            "miss_rate": 0.975609756097561,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "TIME": {
+            "gold": 47,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "URL": {
+            "gold": 49,
+            "full": 49,
+            "typed_full": 49,
+            "partial": 0,
+            "recall": 1,
+            "miss_rate": 0,
+            "typed_recall": 1,
+            "detector_kind": "url"
+          },
+          "USERAGENT": {
+            "gold": 31,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 12,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "USERNAME": {
+            "gold": 46,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 46,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVIN": {
+            "gold": 11,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "VEHICLEVRM": {
+            "gold": 10,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          },
+          "ZIPCODE": {
+            "gold": 34,
+            "full": 0,
+            "typed_full": 0,
+            "partial": 0,
+            "recall": 0,
+            "miss_rate": 1,
+            "typed_recall": 0,
+            "detector_kind": null
+          }
+        },
+        "risk_groups": 25,
+        "ai_proposals": 0
+      }
+    }
+  },
+  "context": {
+    "ai": {
+      "overall": {
+        "examples": 224,
+        "linkable_after": 165,
+        "no_full_clue_masked": 165,
+        "no_two_clue_group": 174,
+        "miss_rate": 0.7366071428571429,
+        "no_full_clue_masked_rate": 0.7366071428571429,
+        "no_two_clue_group_rate": 0.7767857142857143
+      },
+      "by_suite": {
+        "adult/explicit": {
+          "examples": 64,
+          "linkable_after": 53,
+          "no_full_clue_masked": 53,
+          "no_two_clue_group": 53,
+          "miss_rate": 0.828125,
+          "no_full_clue_masked_rate": 0.828125,
+          "no_two_clue_group_rate": 0.828125
+        },
+        "adult/indirect": {
+          "examples": 64,
+          "linkable_after": 64,
+          "no_full_clue_masked": 64,
+          "no_two_clue_group": 64,
+          "miss_rate": 1,
+          "no_full_clue_masked_rate": 1,
+          "no_two_clue_group_rate": 1
+        },
+        "teacher_roster/explicit": {
+          "examples": 48,
+          "linkable_after": 0,
+          "no_full_clue_masked": 0,
+          "no_two_clue_group": 9,
+          "miss_rate": 0,
+          "no_full_clue_masked_rate": 0,
+          "no_two_clue_group_rate": 0.1875
+        },
+        "teacher_roster/indirect": {
+          "examples": 48,
+          "linkable_after": 48,
+          "no_full_clue_masked": 48,
+          "no_two_clue_group": 48,
+          "miss_rate": 1,
+          "no_full_clue_masked_rate": 1,
+          "no_two_clue_group_rate": 1
+        }
+      }
+    },
+    "rules": {
+      "overall": {
+        "examples": 224,
+        "linkable_after": 165,
+        "no_full_clue_masked": 165,
+        "no_two_clue_group": 174,
+        "miss_rate": 0.7366071428571429,
+        "no_full_clue_masked_rate": 0.7366071428571429,
+        "no_two_clue_group_rate": 0.7767857142857143
+      },
+      "by_suite": {
+        "adult/explicit": {
+          "examples": 64,
+          "linkable_after": 53,
+          "no_full_clue_masked": 53,
+          "no_two_clue_group": 53,
+          "miss_rate": 0.828125,
+          "no_full_clue_masked_rate": 0.828125,
+          "no_two_clue_group_rate": 0.828125
+        },
+        "adult/indirect": {
+          "examples": 64,
+          "linkable_after": 64,
+          "no_full_clue_masked": 64,
+          "no_two_clue_group": 64,
+          "miss_rate": 1,
+          "no_full_clue_masked_rate": 1,
+          "no_two_clue_group_rate": 1
+        },
+        "teacher_roster/explicit": {
+          "examples": 48,
+          "linkable_after": 0,
+          "no_full_clue_masked": 0,
+          "no_two_clue_group": 9,
+          "miss_rate": 0,
+          "no_full_clue_masked_rate": 0,
+          "no_two_clue_group_rate": 0.1875
+        },
+        "teacher_roster/indirect": {
+          "examples": 48,
+          "linkable_after": 48,
+          "no_full_clue_masked": 48,
+          "no_two_clue_group": 48,
+          "miss_rate": 1,
+          "no_full_clue_masked_rate": 1,
+          "no_two_clue_group_rate": 1
+        }
+      }
+    }
+  }
+}

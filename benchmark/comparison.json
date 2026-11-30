@@ -1,0 +1,153 @@
+{
+  "method": "The three detectors were scored on the same fresh predictions from the shipped quantized model in Chromium. Rules-only mode used an empty model prediction list. The original scorer and fixtures were used in both modes.",
+  "baseline_matches_original_core": true,
+  "rates": "fractions of one",
+  "dataset": {
+    "pii_documents": 809,
+    "labeled_spans": 2733,
+    "sample_id_sha256": "71260395d707ad9a37f2bfc2f851218b85cc4f0720665f4b0fd68668e7568656"
+  },
+  "environment": {
+    "chromium": "156.0.8078.4",
+    "node": "v26.13.0"
+  },
+  "model": {
+    "bytes": 108952255,
+    "threads": 1,
+    "backend": "wasm"
+  },
+  "stages": {
+    "before": {
+      "ai": {
+        "macro_full_span_recall": 0.46422874790619767,
+        "overall": {
+          "gold": 2733,
+          "full": 935,
+          "typed_full": 835,
+          "partial": 127,
+          "masked_chars": 15188,
+          "wrongly_masked_chars": 351,
+          "unannotated_chars": 91639,
+          "recall": 0.34211489206000734,
+          "miss_rate": 0.6578851079399927,
+          "typed_recall": 0.30552506403219903,
+          "false_discovery_rate": 0.023110350276534106,
+          "false_positive_rate": 0.0038302469472604457
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      },
+      "rules": {
+        "macro_full_span_recall": 0.32708239112227805,
+        "overall": {
+          "gold": 2733,
+          "full": 774,
+          "typed_full": 728,
+          "partial": 168,
+          "masked_chars": 12464,
+          "wrongly_masked_chars": 47,
+          "unannotated_chars": 91639,
+          "recall": 0.283205268935236,
+          "miss_rate": 0.716794731064764,
+          "typed_recall": 0.2663739480424442,
+          "false_discovery_rate": 0.003770860077021823,
+          "false_positive_rate": 0.0005128820698610853
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      }
+    },
+    "after_merge": {
+      "ai": {
+        "macro_full_span_recall": 0.46422874790619767,
+        "overall": {
+          "gold": 2733,
+          "full": 935,
+          "typed_full": 835,
+          "partial": 127,
+          "masked_chars": 15188,
+          "wrongly_masked_chars": 351,
+          "unannotated_chars": 91639,
+          "recall": 0.34211489206000734,
+          "miss_rate": 0.6578851079399927,
+          "typed_recall": 0.30552506403219903,
+          "false_discovery_rate": 0.023110350276534106,
+          "false_positive_rate": 0.0038302469472604457
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      },
+      "rules": {
+        "macro_full_span_recall": 0.32708239112227805,
+        "overall": {
+          "gold": 2733,
+          "full": 774,
+          "typed_full": 728,
+          "partial": 168,
+          "masked_chars": 12464,
+          "wrongly_masked_chars": 47,
+          "unannotated_chars": 91639,
+          "recall": 0.283205268935236,
+          "miss_rate": 0.716794731064764,
+          "typed_recall": 0.2663739480424442,
+          "false_discovery_rate": 0.003770860077021823,
+          "false_positive_rate": 0.0005128820698610853
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      }
+    },
+    "after_time": {
+      "ai": {
+        "macro_full_span_recall": 0.4668954145728643,
+        "overall": {
+          "gold": 2733,
+          "full": 941,
+          "typed_full": 839,
+          "partial": 128,
+          "masked_chars": 15369,
+          "wrongly_masked_chars": 437,
+          "unannotated_chars": 91639,
+          "recall": 0.3443102817416758,
+          "miss_rate": 0.6556897182583242,
+          "typed_recall": 0.30698865715331136,
+          "false_discovery_rate": 0.0284338603682738,
+          "false_positive_rate": 0.004768712011261581
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      },
+      "rules": {
+        "macro_full_span_recall": 0.32708239112227805,
+        "overall": {
+          "gold": 2733,
+          "full": 779,
+          "typed_full": 731,
+          "partial": 169,
+          "masked_chars": 12609,
+          "wrongly_masked_chars": 112,
+          "unannotated_chars": 91639,
+          "recall": 0.2850347603366264,
+          "miss_rate": 0.7149652396633736,
+          "typed_recall": 0.26747164288327846,
+          "false_discovery_rate": 0.008882544214449997,
+          "false_positive_rate": 0.0012221870600945012
+        },
+        "linkable_contexts": 165,
+        "context_examples": 224,
+        "linkable_indirect_contexts": 112,
+        "indirect_context_examples": 112
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "project": "Quasi-ID Redactor",
+  "repo_name": "quasi-id-redactor",
+  "palette": "indigo-amber",
+  "max_file_bytes": 67108864,
+  "total_bytes": 125629163,
+  "files_over_100mb": [],
+  "screens": [
+    "screens/desktop-01-start.png",
+    "screens/desktop-02-review.png",
+    "screens/mobile-01-start.png",
+    "screens/mobile-02-review.png"
+  ],
+  "commands": [
+    {
+      "cmd": "bash \"$CORE_ROOT/scripts/fetch-data.sh\" \"$BENCHMARK_DATA\"",
+      "rc": 0
+    },
+    {
+      "cmd": "npm ci --ignore-scripts",
+      "rc": 0
+    },
+    {
+      "cmd": "python3 scripts/prepare-data.py \"$BENCHMARK_DATA/ai4privacy-english.jsonl\" \"$BENCHMARK_DATA/adult.zip\" \"$BENCHMARK_DATA/fixtures.json\"",
+      "rc": 0
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run benchmark -- \"$BENCHMARK_DATA/fixtures.json\" \"$BENCHMARK_DATA/baseline.json\"",
+      "rc": 143
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run benchmark -- \"$BENCHMARK_DATA/fixtures.json\" \"$BENCHMARK_DATA/merged.json\"",
+      "rc": 143
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run benchmark -- \"$BENCHMARK_DATA/fixtures.json\" \"$BENCHMARK_DATA/final.json\"",
+      "rc": 143
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run verify",
+      "rc": 0
+    },
+    {
+      "cmd": "curl -fsSI http://127.0.0.1:4173/ && curl -fsSI http://127.0.0.1:4173/vendor/ort-wasm-simd-threaded.wasm && curl -fsSI http://127.0.0.1:4173/models/Xenova/bert-base-NER/onnx/model_quantized.onnx.part0",
+      "rc": 0
+    },
+    {
+      "cmd": "python3 release-audit.py",
+      "rc": 0
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" node benchmark-data/cache-ner.mjs 80",
+      "rc": 0
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" node benchmark-data/cache-ner.mjs 100",
+      "rc": 0
+    },
+    {
+      "cmd": "BENCHMARK_CHROMIUM=\"$CHROMIUM_VERSION\" node benchmark-data/score-stages.mjs \"$CORE_METRICS\"",
+      "rc": 0
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run benchmark -- \"$BENCHMARK_DATA/fixtures.json\" \"$BENCHMARK_DATA/baseline.json\"",
+      "rc": 0
+    },
+    {
+      "cmd": "CHROMIUM_EXECUTABLE=\"$CHROMIUM_BIN\" npm run benchmark -- \"$BENCHMARK_DATA/fixtures.json\" \"$BENCHMARK_DATA/final.json\"",
+      "rc": 0
+    }
+  ],
+  "limits": [
+    "The English PII benchmark uses 809 synthetic training-split documents with 2,733 annotated spans. In the exact-match context test, linkable descriptions were 165/224 in each mode. Linkable indirect variants were 112/112 in each mode.",
+    "The Time rule covers relative English calendar phrases. Adjacent separate phrases of the same type can merge.",
+    "The app accepts 50,000 UTF-16 code units and cold AI scans load 108,952,255 bytes of model weights in two same-site parts.",
+    "Verification used headless Chromium 156.0.8078.4 at a local Pages-style subpath, on desktop and mobile viewport sizes. The minimum contrast was 6.97:1 for tested text pairs and 3.43:1 for tested control and focus pairs.",
+    "Long single-process benchmark attempts exited with code 143. Completed inference batches were saved in scratch space and all three detector stages were scored on the common predictions. The baseline scores matched the archived core results. The full final run through the browser worker reproduced the detailed metrics."
+  ]
+}

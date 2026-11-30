@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Find and review identifying clues before sharing a document. Analysis runs in your browser.">
+  <title>Quasi-ID Redactor</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Quasi-ID Redactor</h1>
+      <p class="privacy">Runs in your browser. No sign-up, no key — your data never leaves your device.</p>
+    </header>
+
+    <section class="editor" aria-labelledby="source-label">
+      <div class="section-heading">
+        <label id="source-label" for="source-text">Paste or enter text</label>
+        <div class="editor-tools">
+          <button class="text-button" id="example" type="button">Load example</button>
+          <button class="text-button" id="clear" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="source-text" maxlength="50000" rows="2" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="start-hint">The new math teacher who moved into the corner room on the third floor of Maple House last April said the lab at Northwind Labs is hiring.</textarea>
+      <div class="scan-row">
+        <button class="button button-primary scan-button" id="scan" type="button">Find risky details <span aria-hidden="true">→</span></button>
+        <p id="start-hint"><strong>Start here.</strong> Open a numbered mark in the example or scan your own English text.</p>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button class="button button-secondary" id="manual" type="button" aria-describedby="manual-hint" hidden>Redact selection</button>
+      <button class="text-button" id="retry-rules" hidden type="button">Retry with rules only</button>
+    </section>
+
+    <section class="review" aria-label="Review and redact">
+      <div class="review-bar">
+        <p class="review-warning"><strong>Review the full text before sharing.</strong> In testing, AI found 46.4% of person names, company names and cities on average.</p>
+      </div>
+      <ul id="counts" class="counts" role="list" aria-label="Candidate counts"></ul>
+
+      <div class="workbench">
+        <section class="document panel" aria-labelledby="document-title">
+          <div class="panel-heading document-heading">
+            <h2 id="document-title">Marked document</h2>
+            <span class="redaction-count" id="redaction-count"></span>
+          </div>
+          <div class="marked-text empty" id="marked-text" role="group" aria-label="Document with candidate marks">Run a scan to find details to review.</div>
+          <div class="document-actions">
+            <p id="manual-hint">Missed a detail? Select it in the input to redact it.</p>
+            <button class="button button-secondary copy-button" id="copy" type="button" disabled>Copy redacted text</button>
+          </div>
+          <div id="copy-fallback" class="copy-fallback" hidden>
+            <label for="copy-text">Redacted text for manual copying</label>
+            <textarea id="copy-text" readonly rows="3"></textarea>
+          </div>
+          <p id="copy-status" class="visually-hidden" role="status"></p>
+        </section>
+
+        <aside class="inspector panel" id="inspector" aria-labelledby="inspector-title">
+          <div class="panel-heading"><h2 id="inspector-title">Candidates</h2></div>
+          <ul id="legend" class="legend" role="list" aria-label="Mark legend"></ul>
+          <div class="candidate-detail" id="candidate-detail">
+            <p class="detail-prompt">Select a mark or number to review it here.</p>
+            <p class="subtle">Matching numbers link the clues in a combination.</p>
+          </div>
+          <details class="scoring" id="scoring">
+            <summary>How risk points are added</summary>
+            <p>One point per distinct, non-overlapping clue type nearby. Repeated types count once.</p>
+            <p>For example, a role and a room score 2 points. Adding a location brings the score to 3. Groups need at least 2 points.</p>
+            <p>Types include role, room or floor, age, tenure, organization and location. Groups span up to 200 characters, with gaps of up to 100. A line break or sentence ending between clues starts a new group.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to analyze and redact text in your browser.</p></noscript>
+  </main>
+</body>
+</html>
