@@ -1,10 +1,10 @@
 # Quasi-ID Redactor
 
-Review English text for identifying details before sharing it. The app marks names, organizations, locations and combinations of clues. In the benchmark, AI plus rules fully covered most annotated person names (378/398, 95.0%), but only about one in five company names (27/128, 21%) and city names (30/125, 24%). Treat marks as clues and expect some details to be missed. **Read the full text yourself before sharing it.** Text and model inference stay in the browser. [Benchmark results](benchmark/metrics.json)
+Review English text for identifying details before sharing it. The app marks names, organizations, locations and combinations of clues. In the benchmark, AI plus rules fully covered 941 of 2,733 annotated spans (34.4%). It covered most person names (378/398, 95.0%), but only about one in five company names (27/128, 21%) and city names (30/125, 24%). It does not find many financial and date details: 22 of the 56 annotated types, including account numbers, IBANs, card security codes, dates of birth and amounts, had no fully covered span. Treat marks as clues and expect details to be missed. **Read the full text yourself before sharing it.** Text and model inference stay in the browser. [Benchmark results](benchmark/metrics.json)
 
 ## How to try it
 
-1. Open [Quasi-ID Redactor](https://driedsandwich.github.io/quasi-id-redactor/) in Chrome or Edge on a computer. The first AI scan loads 109 MB of model weights plus the runtime and tokenizer. The first-load time is unverified.
+1. Open [Quasi-ID Redactor](https://driedsandwich.github.io/quasi-id-redactor/) in Chrome or Edge on a computer. The first AI scan downloads 109 MB of model weights plus the runtime and tokenizer, so it takes longer than later scans.
 2. When **Example ready** appears, click a boxed **1** in the marked document.
 3. The review panel shows six linked clues and a five-point score. Click **Redact**, then **Copy redacted text** to copy the example with all six clues replaced by `[REDACTED]`.
 
@@ -23,7 +23,7 @@ Three detector stages were tested on the same 809 synthetic English documents wi
 
 Full-span recall counts an annotated span only when every non-whitespace character in it is covered. At the final stage, AI plus rules covered 941/2,733 spans and rules only covered 779/2,733. The character false-positive rate is the share of unannotated non-whitespace characters automatically selected for masking (437/91,639 with AI plus rules and 112/91,639 with rules only). The app applies marks when you confirm them.
 
-Macro recall gives person names, company names and cities equal weight. The 46.4% shown in the app is the pre-merge macro recall for AI plus rules, rounded to one decimal place. [Stage comparison and exact rates](benchmark/comparison.json) · [Detailed final metrics](benchmark/metrics.json)
+Macro recall gives person names, company names and cities equal weight. The app shows the final values, 46.7% macro recall and 34.4% overall full-span recall. [Stage comparison and exact rates](benchmark/comparison.json) · [Detailed final metrics](benchmark/metrics.json)
 
 ## Limitations
 
