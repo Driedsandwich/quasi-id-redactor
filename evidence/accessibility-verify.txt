@@ -1,0 +1,24 @@
+Command: CHROMIUM_EXECUTABLE="$(command -v chrome-headless-shell)" npm run verify
+Exit code: 0
+Environment: headless Chromium 156.0.8078.4; axe-core 4.14.1; local Pages-style subpath.
+Contrast at each viewport: 14 text/background pairs, minimum 6.97:1; 12 control and focus pairs, minimum 3.43:1.
+Axe: 0 violations in each of 4 states at each viewport (desktop 1440×900, mobile 390×844).
+States: initial, candidate review, expanded scoring, after redaction.
+Axe rule tags: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
+The zero counts follow from scripts/verify.mjs requiring an empty violations list on each check.
+
+Command output
+> quasi-id-redactor@1.0.0 verify
+> node scripts/verify.mjs
+
+Both model parts reconstruct the original weight SHA-256.
+Headless Chromium 156.0.8078.4
+Computed color pairs: text minimum 6.97:1 across 14 pairs, controls and focus minimum 3.43:1 across 12 pairs.
+Saved desktop-01-start.png at 1440×900.
+Saved desktop-02-review.png at 1440×900.
+desktop: keyboard scan/review/keep/undo/redact/copy/manual selection, clipboard fallback, embedded assets, offline rescan and axe checks passed. Observed 20 same-subpath GET requests.
+Computed color pairs: text minimum 6.97:1 across 14 pairs, controls and focus minimum 3.43:1 across 12 pairs.
+Saved mobile-01-start.png at 390×844.
+Saved mobile-02-review.png at 390×844.
+mobile: keyboard scan/review/keep/undo/redact/copy/manual selection, clipboard fallback, embedded assets, offline rescan and axe checks passed. Observed 20 same-subpath GET requests.
+Model asset HTTP 503 was reported and keyboard recovery with rules-only scan passed.
