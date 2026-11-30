@@ -6,7 +6,7 @@ Review English text for identifying details before sharing it. The app marks nam
 
 1. Open [Quasi-ID Redactor](https://driedsandwich.github.io/quasi-id-redactor/) in Chrome or Edge on a computer. The first AI scan downloads 109 MB of model weights plus the runtime and tokenizer, so it takes longer than later scans.
 2. When **Example ready** appears, click a boxed **1** in the marked document.
-3. The review panel shows six linked clues and a five-point score. Click **Redact**, then **Copy redacted text** to copy the example with all six clues replaced by `[REDACTED]`.
+3. The review panel shows six linked clues and a five-point score. Click **Redact**, then **Copy redacted text** to copy the example with all six clues replaced by `[REDACTED]`. If the browser blocks clipboard access, the app selects the reviewed text instead; press Ctrl+C (Cmd+C on a Mac).
 
 ## Benchmark
 
@@ -30,7 +30,7 @@ Macro recall gives person names, company names and cities equal weight. The app 
 - The English benchmark draws on the training split and includes extra company, city and job-title examples. The Time rule covers relative English calendar phrases such as **last April**, **next Friday** and **this week**. All 96 spans annotated as DATE lacked full coverage in both modes. Consecutive marks of the same type can merge across horizontal whitespace, so separate phrases may need manual review. [Detailed final metrics](benchmark/metrics.json)
 - The context test calls a description **linkable** when its remaining untouched clues exactly match one record in the reference population. AI plus rules and rules only gave identical context results. In each mode, 165/224 descriptions remained linkable, including 112/112 examples with indirect clues. [Context results](benchmark/metrics.json)
 - The input accepts up to 50,000 UTF-16 code units and retains the source after a redaction. The copy replaces selected spans with `[REDACTED]`.
-- Verification used headless Chromium 156.0.8078.4 at a local Pages-style subpath with desktop and mobile viewports and the single-threaded WebAssembly runtime. The live GitHub Pages site, physical devices, other browsers and screen readers have not been checked. [Browser verification output](evidence/accessibility-verify.txt)
+- Verification used headless Chromium 156.0.8078.4 at a local Pages-style subpath with desktop and mobile viewports and the single-threaded WebAssembly runtime. On 1 December 2026 the public GitHub Pages site completed the example scan, review, redaction and copy flow in headless Chromium at both sizes with no console errors or failed requests. Physical devices, other browsers and screen readers were outside the tested set. [Browser verification output](evidence/accessibility-verify.txt) · [Live check](evidence/live-pages-check.md)
 
 ## Sources and licenses
 
