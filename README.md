@@ -39,7 +39,7 @@ Macro recall gives person names, company names and cities equal weight. The app 
 - **Benchmark data.** AI4Privacy's PII-Masking-200k uses a custom Free License that allows free use by individuals, companies with up to three people, and nonprofits, among other eligible users. The repository contains aggregate results from that dataset and no dataset rows. The context suite uses the UCI Adult dataset by Barry Becker and Ronny Kohavi (CC BY 4.0) and a synthetic teacher roster. [AI4Privacy data card](https://huggingface.co/datasets/ai4privacy/pii-masking-200k) · [Pinned dataset terms](https://huggingface.co/datasets/ai4privacy/pii-masking-200k/resolve/7c22e6816b8fc24b7781e9f4e22016c698842dd0/LICENSE) · [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult)
 - **Test tools.** The tests use Playwright Core (Apache-2.0) and axe-core (MPL-2.0). [Playwright license](https://github.com/microsoft/playwright/blob/main/LICENSE) · [axe-core license](https://github.com/dequelabs/axe-core/blob/develop/LICENSE)
 
-License: to be added
+License: [MIT](LICENSE) for the code and text written for this project. The models, datasets, libraries and other third-party material listed above, including copies and images made from them in this repository, keep their own terms.
 
 ## Built with AI
 
